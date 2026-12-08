@@ -436,7 +436,7 @@ const COLS=[['#3ef0ff55','#ff4fd855'],['#8dffb055','#3ef0ff44'],['#ff4fd855','#f
 const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=w=>w.k==='tt'?'https://www.tiktok.com/@karmamonlamsangpo9/photo/'+w.id:'https://www.instagram.com/'+w.p+'/'+w.id+'/';
-const emb=w=>w.k==='tt'?'https://www.tiktok.com/embed/v2/'+w.id:'https://www.instagram.com/'+w.p+'/'+w.id+'/embed/';
+const emb=w=>w.k==='tt'?'https://www.tiktok.com/player/v1/'+w.id+'?rel=0&music_info=1&description=1':'https://www.instagram.com/'+w.p+'/'+w.id+'/embed/';
 const grid=document.getElementById('grid');let cur='reels',idx=0;
 function render(t){cur=t;
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
@@ -448,7 +448,9 @@ const modal=document.getElementById('modal'),player=document.getElementById('pla
 let LIST=null;
 function open(i,list){list=list||LIST||W[cur];LIST=list;idx=(i+list.length)%list.length;const w=list[idx];
   player.innerHTML=framed?`<div class="alt"><div><h3>${esc(w.t)}</h3><p class="mute" style="margin:12px 0 20px">This plays inside the page on the live site.</p><a class="btn" href="${url(w)}" target="_blank" rel="noopener">Open it now</a></div></div>`:`<iframe src="${emb(w)}" title="${esc(w.t)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
-  modal.classList.add('open');document.getElementById('mx').focus()}
+  modal.classList.add('open');document.getElementById('mx').focus();
+  const fr=player.querySelector('iframe');if(fr&&w.k==='tt'){const mute=()=>{try{fr.contentWindow.postMessage({type:'mute','x-tiktok-player':true},'*')}catch(e){}};fr.addEventListener('load',()=>{mute();setTimeout(mute,800);setTimeout(mute,2000)})}}
+window.addEventListener('message',e=>{try{const d=typeof e.data==='string'?JSON.parse(e.data):e.data;if(d&&d['x-tiktok-player']&&d.type==='onPlayerReady'){const fr=player.querySelector('iframe');fr&&fr.contentWindow.postMessage({type:'mute','x-tiktok-player':true},'*')}}catch(x){}});
 function close(){modal.classList.remove('open');player.innerHTML=''}
 grid.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){LIST=W[cur];open(+t.dataset.i,W[cur])}});
 const LATEST=[W.reels[0],W.carousels[1],W.reels[10],W.reels[2],W.reels[3]];
