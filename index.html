@@ -13,7 +13,7 @@
    IDEA: a glowing bento dashboard with a crew ID badge hanging at its centre, like the reference.
    PICTURE: Karma's badge on a lanyard, lit by a green-cyan glow, swaying gently.
    COLOUR and TYPE: near-black panels, cyan #3ef0ff and magenta #ff4fd8 light, a lime glow; Sora + Inter.
-   LAYOUT: gradient-framed three-column hero bento (intro, badge, socials + latest projects), then about, services, work player, CV, booking form, footer. */
+   LAYOUT: featured strip with the two latest reels side by side, then gradient-framed three-column hero bento (intro, badge, socials + latest projects), then about, services, work player, CV, booking form, footer. */
 :root{color-scheme:dark;--bg:#05060a;--panel:#0c0f17;--panel2:#111522;--line:rgba(255,255,255,.08);--ink:#eef2ff;--mute:#9aa3b8;--cy:#3ef0ff;--mg:#ff4fd8;--lm:#8dffb0;--r:22px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -227,13 +227,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-con
 @keyframes blink{50%{opacity:.25}}
 .feat h2{margin:16px 0 10px;font:800 clamp(34px,5vw,60px)/1.02 Sora,Inter,sans-serif;letter-spacing:-.02em}
 .feat h2 span{background:linear-gradient(120deg,#ff9a3c,#ff4fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.feat p{max-width:520px;margin:0 0 20px}
+.feat p{max-width:520px;margin:0 0 12px}
+.feat .row{margin-top:20px}
+.feat .vids{display:flex;gap:clamp(12px,2vw,22px)}
+.feat figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.feat figcaption{font:600 13px Inter;color:var(--mute);text-align:center}
 .feat .row{display:flex;gap:10px;flex-wrap:wrap}
-.feat .vid{position:relative;width:clamp(200px,22vw,280px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:0;padding:0;cursor:pointer;background:#000;box-shadow:0 0 0 2px rgba(255,154,60,.5),0 30px 80px rgba(255,79,216,.25)}
+.feat .vid{position:relative;width:clamp(160px,18vw,240px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:0;padding:0;cursor:pointer;background:#000;box-shadow:0 0 0 2px rgba(255,154,60,.5),0 30px 80px rgba(255,79,216,.25)}
 .feat .vid video{width:100%;height:100%;object-fit:cover;display:block}
 .feat .vid .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#05060a;font-size:22px;transition:transform .2s}
 .feat .vid:hover .play{transform:translate(-50%,-50%) scale(1.08)}
-@media(max-width:700px){.feat{grid-template-columns:1fr;text-align:left}.feat .vid{width:min(220px,64%);justify-self:center;order:-1}}
+@media(max-width:900px){.feat{grid-template-columns:1fr;text-align:left}.feat .vids{order:-1;width:100%;max-width:480px;justify-self:center}.feat figure{flex:1 1 0}.feat .vid{width:100%}}
 @media(max-width:1000px){.hero2{grid-template-columns:1fr 1fr}.hero2>.col:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.hero2{grid-template-columns:1fr}.hero2>.col:last-child{display:flex}.h-stage{min-height:560px}}
 @media(max-width:1000px){.hero{grid-template-columns:1fr 1fr}.side{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -255,17 +259,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-con
 </nav>
 
 <main id="top" class="wrap">
-  <section class="feat" id="latest-project" aria-label="Latest project">
+  <section class="feat" id="latest-project" aria-label="Latest projects">
     <div>
-      <span class="tag">New · Latest project</span>
-      <h2>SunRise Dai <span>Project 01</span></h2>
-      <p class="mute">A walk-and-talk real estate reel for Sunrise Gurung in Dubai: after location and developer, it's the layout your buyer feels first. Shot, directed and edited by me, with head-tracked kinetic captions that move with every step.</p>
+      <span class="tag">New · Latest projects</span>
+      <h2>Fresh off <span>the edit</span></h2>
+      <p class="mute"><b style="color:var(--ink)">Maryam · Dubai cash deal.</b> A walk-and-talk property reel for @maryam_bigb, with 3D Burj Khalifa, raining-cash and phone graphics tracked into the shot.</p>
+      <p class="mute"><b style="color:var(--ink)">SunRise Dai Project 01.</b> A walk-and-talk real estate reel for Sunrise Gurung in Dubai, with head-tracked kinetic captions that move with every step.</p>
+      <p class="mute">Both shot, directed and edited by me.</p>
       <div class="row"><button class="btn" type="button" id="featplay">▶ Watch with sound</button><a class="btn ghost" href="#work">See all work</a></div>
     </div>
-    <button class="vid" type="button" id="featvid" aria-label="Play SunRise Dai Project 01">
-      <video src="media/sunrise-dai.mp4" poster="media/sunrise-dai.jpg" muted loop playsinline autoplay preload="metadata"></video>
-      <span class="play">▶</span>
-    </button>
+    <div class="vids">
+      <figure><button class="vid" type="button" data-i="0" aria-label="Play Maryam, Dubai cash deal">
+        <video src="media/maryam-bigb.mp4" poster="media/maryam-bigb.jpg" muted loop playsinline autoplay preload="metadata"></video>
+        <span class="play">▶</span>
+      </button><figcaption>Maryam · Dubai cash deal</figcaption></figure>
+      <figure><button class="vid" type="button" data-i="1" aria-label="Play SunRise Dai Project 01">
+        <video src="media/sunrise-dai.mp4" poster="media/sunrise-dai.jpg" muted loop playsinline autoplay preload="metadata"></video>
+        <span class="play">▶</span>
+      </button><figcaption>SunRise Dai Project 01</figcaption></figure>
+    </div>
   </section>
   <div class="frame">
     <section class="hero2">
@@ -452,6 +464,7 @@ const W={
 };
 W.reels.unshift({k:'mp4',p:'reel',id:'crypto-vs-real-estate',src:'media/crypto-vs-real-estate.mp4',poster:'media/crypto-vs-real-estate.jpg',t:'Crypto vs real estate',s:'For Gurvir, Dubai property'});
 W.reels.unshift({k:'mp4',p:'reel',id:'sunrise-dai',src:'media/sunrise-dai.mp4',poster:'media/sunrise-dai.jpg',t:'SunRise Dai Project 01',s:'Real estate reel, head-tracked edit'});
+W.reels.unshift({k:'mp4',p:'reel',id:'maryam-bigb',src:'media/maryam-bigb.mp4',poster:'media/maryam-bigb.jpg',t:'Maryam \u00b7 Dubai cash deal',s:'For @maryam_bigb, 3D tracked graphics'});
 const Q=[
  ['Tarun Motiani','Senior Property Consultant, Revo Real Estate','The cinematic property videos transformed how I present listings to my clients. The quality, storytelling, and attention to detail helped me close deals faster.'],
  ['Manjit Roy','Real Estate Advisor, Revo Real Estate','Extremely professional and reliable. The walkthrough videos and reels boosted my online presence and brought in serious buyer inquiries.'],
@@ -482,9 +495,10 @@ function open(i,list){list=list||LIST||W[cur];LIST=list;idx=(i+list.length)%list
 window.addEventListener('message',e=>{try{const d=typeof e.data==='string'?JSON.parse(e.data):e.data;if(d&&d['x-tiktok-player']&&d.type==='onPlayerReady'){const fr=player.querySelector('iframe');fr&&fr.contentWindow.postMessage({type:'mute','x-tiktok-player':true},'*')}}catch(x){}});
 function close(){modal.classList.remove('open');player.innerHTML=''}
 grid.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){LIST=W[cur];open(+t.dataset.i,W[cur])}});
-const LATEST=[W.reels[0],W.reels[1],W.reels[2],W.carousels[1],W.reels[12]];
+const LATEST=[W.reels[0],W.reels[1],W.reels[2],W.carousels[1],W.reels[13]];
 document.getElementById('latest').innerHTML=LATEST.map((w,i)=>{const c=COLS[i%4];return `<button class="lp" data-i="${i}" style="--c1:${c[0]};--c2:${c[1]}"><i${w.poster?` style="background:url(${w.poster}) center/cover"`:''}>${w.poster?'':w.p==='reel'?'▶':'▦'}</i><span style="min-width:0"><b>${esc(w.t)}</b><small>${esc(w.s)}</small></span></button>`}).join('');
-['featplay','featvid'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{LIST=W.reels;open(0,W.reels)}));
+document.getElementById('featplay').addEventListener('click',()=>{LIST=W.reels;open(0,W.reels)});
+document.querySelectorAll('.feat .vid').forEach(b=>b.addEventListener('click',()=>{LIST=W.reels;open(+b.dataset.i,W.reels)}));
 document.getElementById('latest').addEventListener('click',e=>{const b=e.target.closest('.lp');if(b)open(+b.dataset.i,LATEST)});
 document.getElementById('mx').onclick=close;
 player.addEventListener('play',()=>{if(typeof playing!=='undefined'&&playing)pause()},true);
